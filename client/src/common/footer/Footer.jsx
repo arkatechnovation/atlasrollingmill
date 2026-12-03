@@ -241,9 +241,9 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-orange-500 hover:text-orange-600"
-                    href="https://www.jaikviktechnology.com/"
+                    href="https://arkatechnovation.com/"
                   >
-                    Jaikvik Technology India Pvt Ltd
+                    Arka Technovation Pvt Ltd
                   </a>
                 </span>
               </p>
