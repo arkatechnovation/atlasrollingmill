@@ -5,6 +5,86 @@ import { motion } from "framer-motion";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
+const productImages = {
+  "rolling-mill-stands": "Rolling-mill-stand-new.jpg",
+  "housingless-mill-stands": "housing-less-mill-stands.png",
+  "strip-rolling-mill-plants": "Strip Rolling Mill Plants.jpg",
+  "flywheel-and-flywheel-assembly": "Fly wheel.jpeg",
+  "gear-coupling-solutions": "products-posts/2-1-2025.jpg",
+  "helical-gears": "gear-boxes.jpg",
+  "hot-saw": "products-posts/12-03-2025.png",
+  "twin-channel-solution": "products-posts/10-1-2025.jpg",
+  "roller-guide-box-solutions": "products-posts/Atlas Roller Guide box.jpg",
+  "pinch-roll": "pinch-roll.webp",
+  "pinion-gearbox": "products-posts/Atlas  Pinion 1.jpg",
+  "reduction-cum-pinion-gearbox": "reduction-cum-pinion-gear-box2.webp",
+  "hot-billet-shearing-machines": "hot-billet-shearing-machine.jpg",
+  "cold-shearing-machines": "Brake clutch cold Shear.jpg",
+  "rotary-shearing-machines": "rotary-shear-machine.webp",
+  "high-speed-flying-shear-machines": "Dual Mode Crank cum Flying shearing Machine.jpeg",
+};
+
+const categoryImages = {
+  "rolling-mill-plant": "product-images/rolling-mill-plants.png",
+  "gear-and-gearboxes": "gear-boxes.jpg",
+  "tmt-equipment": "tmt-equipments.webp",
+  "rolling-mill-parts": "rolling-mill-parts.jpg",
+  "shearing-and-cutting-machines": "Brake clutch cold Shear.jpg",
+  "material-handling-equipment": "product-images/material-handling-img.jpg",
+  "other-allied-machinery": "pinch-roll.webp",
+};
+
+// Visible region in the original photo or poster, expressed as fractions.
+// [left, top, width, height] for square artwork.
+const frames = {
+  "pinion-gearbox": [0.29, 0.38, 0.4, 0.52],
+  "roller-guide-box-solutions": [0.43, 0.56, 0.56, 0.43],
+  "gear-coupling-solutions": [0.28, 0.45, 0.45, 0.42],
+  "hot-saw": [0.25, 0.397, 0.47, 0.28],
+  "twin-channel-solution": [0.28, 0.423, 0.64, 0.387],
+};
+
+function ProductPhoto({ product }) {
+  const photo = productImages[product.slug];
+  const image = photo || categoryImages[product.category?.slug];
+  if (!image || /<img\b/i.test(product.description)) return null;
+
+  const frame = frames[product.slug];
+  const flyingShear = product.slug === "high-speed-flying-shear-machines";
+  const [x, y, width, height] = frame || [0, 0, 1, 1];
+  const label = photo ? product.name : product.category.name;
+
+  return (
+    <figure className="mb-9">
+      <div
+        className="relative mx-auto overflow-hidden rounded-2xl shadow-md"
+        style={{
+          aspectRatio: frame ? width / height : flyingShear ? "3 / 4" : undefined,
+          maxWidth: frame ? 400 * width / height : flyingShear ? 315 : "fit-content",
+          borderBottomLeftRadius: product.slug === "roller-guide-box-solutions" ? "70% 65%" : undefined,
+        }}
+      >
+        <img
+          src={`/images/ProductsImgaes/${image}`}
+          alt={label}
+          className={frame ? "absolute max-w-none" : flyingShear
+            ? "absolute inset-0 h-full w-full object-cover" : "block max-h-[420px] max-w-full h-auto object-contain"}
+          style={frame ? {
+            width: `${100 / width}%`,
+            left: `${-100 * x / width}%`,
+            top: `${-100 * y / height}%`,
+          } : undefined}
+        />
+      </div>
+      {!photo && (
+        <figcaption className="mt-3 text-center text-sm text-gray-600">
+          Category example · {label}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
 const Dynamic_Product = () => {
   const { slug } = useParams();
 
@@ -241,6 +321,7 @@ const Dynamic_Product = () => {
 
           {/* ---------------- BODY — rendered exactly as the admin composed it in TipTap ---------------- */}
           <div className="dp-body">
+            <ProductPhoto product={product} />
             <div
               className="dp-content"
               dangerouslySetInnerHTML={{ __html: product.description }}
