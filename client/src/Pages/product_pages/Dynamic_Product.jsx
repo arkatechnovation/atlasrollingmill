@@ -76,11 +76,7 @@ function ProductPhoto({ product }) {
           } : undefined}
         />
       </div>
-      {!photo && (
-        <figcaption className="mt-3 text-center text-sm text-gray-600">
-          Category example · {label}
-        </figcaption>
-      )}
+     
     </figure>
   );
 }
